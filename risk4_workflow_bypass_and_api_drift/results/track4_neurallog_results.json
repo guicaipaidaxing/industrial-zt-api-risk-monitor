@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-11-21 17:23:51",
+  "track": "Track 4: NeuralLog (Parser-Free SecBERT Transformer) vs DeepLog (LSTM)",
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "hdfs": {
+    "dataset": "HDFS_v1",
+    "total_sessions": 575061,
+    "splits": {
+      "train": {
+        "n": 345036,
+        "pos": 11158
+      },
+      "val": {
+        "n": 86259,
+        "pos": 2414
+      },
+      "test": {
+        "n": 143766,
+        "pos": 3266
+      }
+    },
+    "evolved_templates": {
+      "E2": "Integrity checksum verification passed for data block",
+      "E3": "Completed serving data block transfer to client peer",
+      "E4": "Encountered exception error while streaming block to destination",
+      "E6": "Finished receiving data block from source to target byte length",
+      "E9": "Ingested incoming chunk size bytes from remote node",
+      "E11": "Packet responder worker terminating after block acknowledgment",
+      "E18": "Spawning background worker thread to transfer block to peer",
+      "E21": "Removing obsolete data block file from local volume",
+      "E26": "NameNode blockMap updated storing new allocated block size entry"
+    },
+    "evolved_template_ratio": 0.3103448275862069,
+    "neurallog_clean": {
+      "roc_auc": 0.9999964652529131,
+      "pr_auc": 0.9998401759218467,
+      "f1": 0.9607295190469186,
+      "precision": 0.924426832720068,
+      "recall": 1.0,
+      "fpr": 0.001900355871886121,
+      "recall_at_fpr_1pct": 1.0,
+      "recall_at_fpr_5pct": 1.0,
+      "n_total": 143766,
+      "n_pos": 3266,
+      "val_threshold": 0.011067497618496992,
+      "val_f1": 0.9652139144342263,
+      "train_time_s": 620.3179371000001
+    },
+    "neurallog_evolved_oov": {
+      "roc_auc": 0.8922344581180415,
+      "pr_auc": 0.7351952623815247,
+      "f1": 0.04442570324827248,
+      "precision": 0.02271747144665637,
+      "recall": 1.0,
+      "fpr": 1.0,
+      "recall_at_fpr_1pct": 0.769748928352725,
+      "recall_at_fpr_5pct": 0.7927127985303123,
+      "n_total": 143766,
+      "n_pos": 3266,
+      "val_threshold": 0.011067497618496992
+    },
+    "deeplog_clean": {
+      "roc_auc": 0.8521141982640077,
+      "pr_auc": 0.8125548919292658,
+      "f1": 0.8326340326340327,
+      "precision": 0.845377090564847,
+      "recall": 0.8202694427434171,
+      "fpr": 0.003487544483985765,
+      "recall_at_fpr_1pct": 0.8263931414574403,
+      "recall_at_fpr_5pct": 0.8263931414574403,
+      "n_total": 143766,
+      "n_pos": 3266,
+      "best_g_val": 12,
+      "val_f1": 0.8480463096960926,
+      "train_time_s": 131.4343856000005
+    },
+    "deeplog_evolved_oov": {
+      "roc_auc": 0.3097060624617269,
+      "pr_auc": 0.01632886133902578,
+      "f1": 0.03685522138394838,
+      "precision": 0.018847896982520828,
+      "recall": 0.8263931414574403,
+      "fpr": 1.0,
+      "recall_at_fpr_1pct": 0.6194121249234538,
+      "recall_at_fpr_5pct": 0.6194121249234538,
+      "n_total": 143766,
+      "n_pos": 3266,
+      "best_g_val": 12
+    }
+  },
+  "k8s_audit": {
+    "dataset": "kubernetes-event-dataset (PerfSPEC IEEE TDSC 2024)",
+    "provenance_note": "Real Helm install/uninstall K8s API audit capture (~4m04s, 16,564 events) without native binary attack labels. Trained strictly unsupervised on chronological 2xx events. Evaluated on real 403 Forbidden holdouts, explicitly-labeled controlled privilege/sequence violations, and API verb/resource OOV evolution.",
+    "counts": {
+      "total_events": 16564,
+      "vocab_2xx_train": 405,
+      "train_2xx_windows": 8176,
+      "val_2xx_windows": 1795,
+      "test_2xx_windows": 3289,
+      "real_403_windows": 41
+    },
+    "real_403_holdout": {
+      "neurallog_nextvec": {
+        "roc_auc": 0.9622244139741488,
+        "pr_auc": 0.22565014822660612,
+        "f1": 0.3300970873786408,
+        "precision": 0.27419354838709675,
+        "recall": 0.4146341463414634,
+        "fpr": 0.013681970203709334,
+        "recall_at_fpr_1pct": 0.36585365853658536,
+        "recall_at_fpr_5pct": 0.6585365853658537,
+        "n_total": 3330,
+        "n_pos": 41
+      },
+      "deeplog_k8s": {
+        "roc_auc": 0.9560248870959369,
+        "pr_auc": 0.1305280450708422,
+        "f1": 0.27722772277227725,
+        "precision": 0.23333333333333334,
+        "recall": 0.34146341463414637,
+        "fpr": 0.013986013986013986,
+        "recall_at_fpr_1pct": 0.07317073170731707,
+        "recall_at_fpr_5pct": 0.4634146341463415,
+        "n_total": 3330,
+        "n_pos": 41
+      }
+    },
+    "controlled_priv_escalation": {
+      "neurallog_nextvec": {
+        "roc_auc": 0.9893919124353907,
+        "pr_auc": 0.8964744608055979,
+        "f1": 0.8019559902200489,
+        "precision": 0.784688995215311,
+        "recall": 0.82,
+        "fpr": 0.013681970203709334,
+        "recall_at_fpr_1pct": 0.75,
+        "recall_at_fpr_5pct": 0.915,
+        "n_total": 3489,
+        "n_pos": 200
+      },
+      "deeplog_k8s": {
+        "roc_auc": 0.9865536637275767,
+        "pr_auc": 0.8293384847272512,
+        "f1": 0.5357142857142857,
+        "precision": 0.6617647058823529,
+        "recall": 0.45,
+        "fpr": 0.013986013986013986,
+        "recall_at_fpr_1pct": 0.765,
+        "recall_at_fpr_5pct": 0.875,
+        "n_total": 3489,
+        "n_pos": 200
+      }
+    },
+    "controlled_workflow_skip": {
+      "neurallog_nextvec": {
+        "roc_auc": 0.03433718455457586,
+        "pr_auc": 0.05541366134751847,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.013681970203709334,
+        "recall_at_fpr_1pct": 0.0,
+        "recall_at_fpr_5pct": 0.005,
+        "n_total": 3489,
+        "n_pos": 200
+      },
+      "deeplog_k8s": {
+        "roc_auc": 0.43099726360595925,
+        "pr_auc": 0.055725569156734385,
+        "f1": 0.008097165991902834,
+        "precision": 0.02127659574468085,
+        "recall": 0.005,
+        "fpr": 0.013986013986013986,
+        "recall_at_fpr_1pct": 0.005,
+        "recall_at_fpr_5pct": 0.01,
+        "n_total": 3489,
+        "n_pos": 200
+      }
+    },
+    "benign_api_evolution_oov": {
+      "neurallog_clean_fpr": 0.013681970203709334,
+      "neurallog_evolved_fpr": 0.034356947400425664,
+      "deeplog_clean_fpr": 0.013986013986013986,
+      "deeplog_evolved_fpr": 0.05199148677409547,
+      "deeplog_best_g": 30,
+      "neurallog_val_p95_th": 0.3097224831581116
+    }
+  }
+}

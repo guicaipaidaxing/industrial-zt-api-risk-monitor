@@ -1,0 +1,26 @@
+{
+  "policy": {
+    "max_token_age_sec": 900,
+    "role_permissions": {
+      "read_telemetry": [
+        "line_operator",
+        "process_engineer",
+        "maintenance_vendor",
+        "plant_sec_admin"
+      ],
+      "read_recipe": [
+        "process_engineer",
+        "maintenance_vendor",
+        "plant_sec_admin"
+      ],
+      "export_batch": [
+        "process_engineer",
+        "plant_sec_admin"
+      ],
+      "update_plc_setpoint": [
+        "process_engineer",
+        "plant_sec_admin"
+      ]
+    }
+  }
+}

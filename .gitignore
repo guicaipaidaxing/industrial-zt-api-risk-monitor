@@ -1,0 +1,28 @@
+# Python / Conda
+__pycache__/
+*.py[cod]
+*$py.class
+.conda*/
+.venv/
+venv/
+*.egg-info/
+
+# Large datasets, model caches, and binaries
+**/raw_data/
+**/hf_cache/
+**/archives/
+**/bin/
+*.npz
+*.pth
+*.pt
+*.zip
+*.tar.gz
+*.exe
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.docx
+~$*.pptx

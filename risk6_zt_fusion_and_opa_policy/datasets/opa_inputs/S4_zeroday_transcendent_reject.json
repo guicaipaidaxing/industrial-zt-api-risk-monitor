@@ -1,0 +1,29 @@
+{
+  "subject": {
+    "role": "process_engineer",
+    "allowed_lines": [
+      "LINE_A"
+    ],
+    "id": "eng_charlie"
+  },
+  "action": "export_batch",
+  "resource": {
+    "line_id": "LINE_A",
+    "sensitivity": "L2_PROCESS_BATCH",
+    "requires_workorder": false
+  },
+  "context": {
+    "token_age_sec": 200,
+    "workorder_active": true,
+    "safety_interlock_ok": true
+  },
+  "risk_opinion": {
+    "b": 0.84053,
+    "d": 0.025855,
+    "u": 0.133614,
+    "a": 0.5,
+    "expectation": 0.907337,
+    "conformal_rejected": true,
+    "transcendent_cred": 0.0
+  }
+}

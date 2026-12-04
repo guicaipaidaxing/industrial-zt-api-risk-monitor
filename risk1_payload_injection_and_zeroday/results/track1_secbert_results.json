@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-11-21 17:07:52",
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "track": "Track 1: SecBERT API Semantics + Transcendent Conformal Rejection",
+  "part_a_atrdf_closed_set": {
+    "splits": {
+      "train": 1906,
+      "val": 634,
+      "test": 636,
+      "classes": [
+        "Benign",
+        "Cookie Injection",
+        "Directory Traversal",
+        "LOG4J",
+        "Log Forging",
+        "RCE",
+        "SQL Injection"
+      ]
+    },
+    "secbert": {
+      "train_seconds": 117.84719069999983,
+      "test_infer_seconds": 2.3182111999999506,
+      "infer_ms_per_req": 3.644986163521935,
+      "val_threshold": 0.95,
+      "multiclass_acc": 0.9874213836477987,
+      "multiclass_macro_f1": 0.9808995442837328,
+      "binary_f1": 0.9894982497082847,
+      "binary_precision": 1.0,
+      "binary_recall": 0.9792147806004619,
+      "binary_fpr": 0.0,
+      "roc_auc": 0.9873263632123231,
+      "pr_auc": 0.9956991951499933,
+      "recall_at_fpr_1pct": 0.9838337182448037
+    },
+    "random_forest": {
+      "train_seconds": 0.96146809999982,
+      "val_threshold": 0.7,
+      "multiclass_acc": 0.9874213836477987,
+      "multiclass_macro_f1": 0.9808995442837328,
+      "binary_f1": 0.9918509895227008,
+      "binary_precision": 1.0,
+      "binary_recall": 0.9838337182448037,
+      "binary_fpr": 0.0,
+      "roc_auc": 0.9873263632123233,
+      "pr_auc": 0.9954898952453719,
+      "recall_at_fpr_1pct": 0.9838337182448037
+    }
+  },
+  "part_b_atrdf_openset_transcendent": {
+    "hidden_unknown_classes": [
+      "LOG4J",
+      "RCE"
+    ],
+    "splits": {
+      "proper_train": 1666,
+      "calibration": 566,
+      "test_total": 636,
+      "test_unknown_n": 72
+    },
+    "thresholds": {
+      "cred_thr_benign_q10": 0.1044776119402985,
+      "cred_thr_attack_q10": 0.10246575342465754
+    },
+    "without_rejection": {
+      "overall_binary_f1": 0.9387254901960784,
+      "unknown_attack_recall": 0.3055555555555556,
+      "unknown_attack_missed_as_benign": 50,
+      "unknown_miss_rate": 0.6944444444444444
+    },
+    "with_transcendent_rejection": {
+      "total_rejected_for_review": 131,
+      "rejection_rate": 0.2059748427672956,
+      "accepted_binary_f1": 0.990506329113924,
+      "unknown_missed_after_rejection": 6,
+      "unknown_miss_rate_after_rejection": 0.08333333333333333,
+      "missed_unknown_flagged_by_rejection": 44,
+      "mean_cred_benign": 0.45964757493321573,
+      "mean_cred_known_attack": 0.4791105376996926,
+      "mean_cred_unknown_attack": 0.029919845218352684
+    }
+  },
+  "part_c_ecml_pkdd_2007": {
+    "raw_n": 23892,
+    "deduped_splits": {
+      "train": 14334,
+      "val": 4779,
+      "test": 4779
+    },
+    "atrdf_to_ecml_zeroshot": {
+      "binary_f1": 0.7204697528335382,
+      "roc_auc": 0.6202874807716965,
+      "pr_auc": 0.7032699146849974,
+      "recall_at_fpr_1pct": 0.08857037853730246
+    },
+    "ecml_secbert": {
+      "train_seconds": 547.6004044000001,
+      "test_infer_seconds": 17.993100099999992,
+      "infer_ms_per_req": 3.765034546976353,
+      "val_threshold": 0.44999999999999996,
+      "binary_f1": 0.9247186651144742,
+      "roc_auc": 0.9674567994888404,
+      "pr_auc": 0.9807861181465737,
+      "recall_at_fpr_1pct": 0.8629180448364572
+    },
+    "ecml_tfidf_rf": {
+      "val_threshold": 0.49999999999999994,
+      "binary_f1": 0.9601476014760147,
+      "roc_auc": 0.9839579607765825,
+      "pr_auc": 0.9895807290291324,
+      "recall_at_fpr_1pct": 0.8794560823226755
+    }
+  }
+}

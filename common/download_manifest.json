@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-11-21 16:43:56",
+  "budget_bytes": 1449551462,
+  "total_bytes": 1025675461,
+  "total_mb": 978.16,
+  "total_gb": 0.9552,
+  "items": [
+    {
+      "url": "https://github.com/msudol/Web-Application-Attack-Datasets/archive/refs/heads/master.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\Web-Application-Attack-Datasets.zip",
+      "bytes": 166698604,
+      "sha256": "108d19ca6cd5086ca937990659787e58cd3b18a459f99e017e009a85d2916a4d",
+      "status": "ok",
+      "tag": "track1_web_attacks"
+    },
+    {
+      "url": "https://github.com/Stream-AD/AnoGraph/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\AnoGraph.zip",
+      "bytes": 5367402,
+      "sha256": "8ef769aed0b026160da1eec179c529c7dee2354bbf877a27b0af11c95a221f3f",
+      "status": "ok",
+      "tag": "track2_anograph"
+    },
+    {
+      "url": "https://github.com/LogIntelligence/NeuralLog/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\NeuralLog.zip",
+      "bytes": 304748,
+      "sha256": "353220200cc859cd2f7e09190c08ad8273fab83c883a9f769b70ba4b5533f582",
+      "status": "ok",
+      "tag": "track4_neurallog"
+    },
+    {
+      "url": "https://github.com/d0ng1ee/logdeep/archive/refs/heads/master.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\logdeep.zip",
+      "bytes": 6362685,
+      "sha256": "a463961e3b7d8f22cdb854d746681045b881aa249db3762b0b90986595626135",
+      "status": "ok",
+      "tag": "track4_logdeep"
+    },
+    {
+      "url": "https://github.com/hkerma/kubernetes-event-dataset/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\kubernetes-event-dataset.zip",
+      "bytes": 6873096,
+      "sha256": "f36d6d11e5f2d41192131c821cc489239222b30b5a2218c901b10eb79ca65f08",
+      "status": "ok",
+      "tag": "track4_k8s_audit"
+    },
+    {
+      "url": "https://github.com/imperial-qore/TranAD/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\TranAD.zip",
+      "bytes": 128519982,
+      "sha256": "95da3e2456748ac329b08ffffbb54b760f32b560554ba3cf9a1333263797049c",
+      "status": "ok",
+      "tag": "track5_tranad"
+    },
+    {
+      "url": "https://github.com/manigalati/usad/archive/refs/heads/master.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\usad.zip",
+      "bytes": 2864221,
+      "sha256": "a0e2ca188e0a72552e58167988c1d6f02357335b523ea89fdcd3abca666f82f7",
+      "status": "ok",
+      "tag": "track5_usad"
+    },
+    {
+      "url": "https://github.com/d-ailin/GDN/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\GDN.zip",
+      "bytes": 403419,
+      "sha256": "6171fb7693947659c0dcfa4fb4d26db504cd1f462830fa332617e4d0b64e01f8",
+      "status": "ok",
+      "tag": "track5_gdn"
+    },
+    {
+      "url": "https://github.com/s2labres/transcendent-release/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\transcendent-release.zip",
+      "bytes": 45772,
+      "sha256": "d604e2fe919e4dd6a8c2a0b0187615e58ba25dc33bc9becaa3b93a319463de92",
+      "status": "ok",
+      "tag": "track5_transcendent"
+    },
+    {
+      "url": "https://github.com/scy-phy/www.batadal.net/archive/refs/heads/master.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\batadal.zip",
+      "bytes": 8272966,
+      "sha256": "644916daadbe3409d0672860b6718f7e089b028b5adbe8cfb794ba4e2727a828",
+      "status": "ok",
+      "tag": "track5_batadal"
+    },
+    {
+      "url": "https://github.com/ctoth/doxa/archive/refs/heads/main.zip",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\doxa.zip",
+      "bytes": 107190,
+      "sha256": "2a895e478a4613b891f04a4c65c55d78e59c90d121369ed28daf2a6057afd528",
+      "status": "ok",
+      "tag": "track6_doxa"
+    },
+    {
+      "url": "https://zenodo.org/records/8196385/files/HDFS_v1.zip?download=1",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\archives\\HDFS_v1.zip",
+      "bytes": 186645559,
+      "sha256": "04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01",
+      "status": "ok",
+      "tag": "track4_hdfs_v1"
+    },
+    {
+      "url": "https://hf-mirror.com/jackaduma/SecBERT/resolve/main/config.json",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\hf_cache\\SecBERT\\config.json",
+      "bytes": 467,
+      "sha256": "8e342ccd44e6356b7d074168fb97347285e5f85f757b53d002b7762bc2ad7827",
+      "status": "ok",
+      "tag": "track1_secbert"
+    },
+    {
+      "url": "https://hf-mirror.com/jackaduma/SecBERT/resolve/main/vocab.txt",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\hf_cache\\SecBERT\\vocab.txt",
+      "bytes": 378000,
+      "sha256": "6f3d250d39fe92927e6be81b069be24d89ad1e38ab16246128331681bc3376bb",
+      "status": "ok",
+      "tag": "track1_secbert"
+    },
+    {
+      "url": "https://hf-mirror.com/jackaduma/SecBERT/resolve/main/pytorch_model.bin",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\hf_cache\\SecBERT\\pytorch_model.bin",
+      "bytes": 336411364,
+      "sha256": "08a1be6db1475e8cbcf7ffbc2f80a3b64b82cc62438260bf5cfdb1d385407a76",
+      "status": "ok",
+      "tag": "track1_secbert"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/icsdataset/hai/master/hai-20.07/train1.csv.gz",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\datasets\\hai_20_07\\train1.csv.gz",
+      "bytes": 35252451,
+      "sha256": "376e8288a5e3cf69bc5c506f75d6fb9cebb30ff43326c60ed675ccea37700844",
+      "status": "ok",
+      "tag": "track5_hai_20_07"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/icsdataset/hai/master/hai-20.07/test1.csv.gz",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\datasets\\hai_20_07\\test1.csv.gz",
+      "bytes": 32813703,
+      "sha256": "68cc18af44efcd756e9eaaa81790855836e8aee3f2ce9c4d9dd95a0ada36c2e4",
+      "status": "ok",
+      "tag": "track5_hai_20_07"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/icsdataset/hai/master/hai-20.07/train2.csv.gz",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\datasets\\hai_20_07\\train2.csv.gz",
+      "bytes": 26725939,
+      "sha256": "30caafaeba9736238fe746a780c0baf3aa71ee7bcf494fb3daf721128ad7fdde",
+      "status": "ok",
+      "tag": "track5_hai_20_07"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/icsdataset/hai/master/hai-20.07/test2.csv.gz",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\datasets\\hai_20_07\\test2.csv.gz",
+      "bytes": 16907509,
+      "sha256": "427841d8240d5fa557fb28ed58da21bb93d0a3c2b30e43b82ab2d816330185e2",
+      "status": "ok",
+      "tag": "track5_hai_20_07"
+    },
+    {
+      "url": "https://openpolicyagent.org/downloads/latest/opa_windows_amd64.exe",
+      "path": "E:\\API动态监测模型\\repro\\tracks\\bin\\opa.exe",
+      "bytes": 64720384,
+      "sha256": "4cd179b95041aa50c44241324da3becf35d0b28dca92bf10a07f32d002724d5e",
+      "status": "ok",
+      "tag": "track6_opa"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": {
+    "role": "process_engineer",
+    "allowed_lines": [
+      "LINE_A"
+    ],
+    "id": "eng_bob"
+  },
+  "action": "read_recipe",
+  "resource": {
+    "line_id": "LINE_A",
+    "sensitivity": "L3_RECIPE_CONTROL",
+    "requires_workorder": false
+  },
+  "context": {
+    "token_age_sec": 300,
+    "workorder_active": true,
+    "safety_interlock_ok": true
+  },
+  "risk_opinion": {
+    "b": 0.939997,
+    "d": 0.057027,
+    "u": 0.002976,
+    "a": 0.5,
+    "expectation": 0.941485,
+    "conformal_rejected": false
+  }
+}

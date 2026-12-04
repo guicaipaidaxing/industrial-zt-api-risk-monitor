@@ -1,0 +1,28 @@
+{
+  "subject": {
+    "role": "process_engineer",
+    "allowed_lines": [
+      "LINE_A"
+    ],
+    "id": "compromised_eng"
+  },
+  "action": "update_plc_setpoint",
+  "resource": {
+    "line_id": "LINE_A",
+    "sensitivity": "L4_CORE_SECRET_PLC",
+    "requires_workorder": true
+  },
+  "context": {
+    "token_age_sec": 180,
+    "workorder_active": true,
+    "safety_interlock_ok": true
+  },
+  "risk_opinion": {
+    "b": 0.004822,
+    "d": 0.448854,
+    "u": 0.546324,
+    "a": 0.5,
+    "expectation": 0.277984,
+    "conformal_rejected": false
+  }
+}

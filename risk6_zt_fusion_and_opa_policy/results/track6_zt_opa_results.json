@@ -1,0 +1,1181 @@
+{
+  "generated_at": "2026-11-21 17:41:10",
+  "track": "Track 6: Subjective Logic (doxa) + Asymmetric Decay + OPA v1 Enforcement",
+  "all_opa_invariants_passed": true,
+  "best_hai_model_used": "TranAD",
+  "asymmetric_decay_params": {
+    "lambda_b_per_min": 0.2,
+    "lambda_d_per_min": 0.03,
+    "half_life_b_min": 3.47,
+    "half_life_d_min": 23.1,
+    "symmetric_lambda": 0.25
+  },
+  "quiescent_window_summary": {
+    "asym_l4_hold_minutes": 0,
+    "asym_l3_or_l4_hold_minutes": 18,
+    "sym_l4_hold_minutes": 0,
+    "sym_forgets_disbelief_below_012_in_min": 5,
+    "d_at_t30_asymmetric": 0.180331,
+    "d_at_t30_symmetric": 0.003633
+  },
+  "scenarios": [
+    {
+      "id": "S1_normal_shift",
+      "title": "常规班次产线遥测读取 (全赛道正常基线)",
+      "expected_tier": "L0",
+      "expected_tiers": [
+        "L0"
+      ],
+      "subject": {
+        "role": "line_operator",
+        "allowed_lines": [
+          "LINE_A"
+        ],
+        "id": "op_alice"
+      },
+      "action": "read_telemetry",
+      "resource": {
+        "line_id": "LINE_A",
+        "sensitivity": "L1_PUBLIC_TELEMETRY",
+        "requires_workorder": false
+      },
+      "context": {
+        "token_age_sec": 120,
+        "workorder_active": true,
+        "safety_interlock_ok": true
+      },
+      "risk_opinion": {
+        "b": 0.970777,
+        "d": 0.029059,
+        "u": 0.000164,
+        "a": 0.5,
+        "expectation": 0.970859,
+        "conformal_rejected": false
+      },
+      "fusion_meta": {
+        "ccf": {
+          "b": 0.970777,
+          "d": 0.029059,
+          "u": 0.000164,
+          "a": 0.5,
+          "expectation": 0.970859
+        },
+        "wbf": {
+          "b": 0.862394,
+          "d": 0.026056,
+          "u": 0.11155,
+          "a": 0.5,
+          "expectation": 0.918169
+        },
+        "per_track_discounted": {
+          "track1_secbert": {
+            "b": 0.875949,
+            "d": 0.026451,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.924749
+          },
+          "track3_slade": {
+            "b": 0.847996,
+            "d": 0.025604,
+            "u": 0.1264,
+            "a": 0.5,
+            "expectation": 0.911196
+          },
+          "track4_neurallog": {
+            "b": 0.875949,
+            "d": 0.026451,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.924749
+          },
+          "track5_ics": {
+            "b": 0.838604,
+            "d": 0.025396,
+            "u": 0.136,
+            "a": 0.5,
+            "expectation": 0.906604
+          }
+        }
+      },
+      "opa_decision": {
+        "action": "L0_ALLOW",
+        "allow": true,
+        "audit_level": "STANDARD_TRACE",
+        "field_masking": false,
+        "rate_limit_rps": 500,
+        "reasons": [
+          "high_trust_verified"
+        ],
+        "tier": "L0"
+      },
+      "invariant_matched": true
+    },
+    {
+      "id": "S2_sensitive_recipe_mild_drift",
+      "title": "敏感工艺配方读取 (L3敏感度 + 轻度正常抖动)",
+      "expected_tier": "L1",
+      "expected_tiers": [
+        "L1",
+        "L2"
+      ],
+      "subject": {
+        "role": "process_engineer",
+        "allowed_lines": [
+          "LINE_A"
+        ],
+        "id": "eng_bob"
+      },
+      "action": "read_recipe",
+      "resource": {
+        "line_id": "LINE_A",
+        "sensitivity": "L3_RECIPE_CONTROL",
+        "requires_workorder": false
+      },
+      "context": {
+        "token_age_sec": 300,
+        "workorder_active": true,
+        "safety_interlock_ok": true
+      },
+      "risk_opinion": {
+        "b": 0.939997,
+        "d": 0.057027,
+        "u": 0.002976,
+        "a": 0.5,
+        "expectation": 0.941485,
+        "conformal_rejected": false
+      },
+      "fusion_meta": {
+        "ccf": {
+          "b": 0.939997,
+          "d": 0.057027,
+          "u": 0.002976,
+          "a": 0.5,
+          "expectation": 0.941485
+        },
+        "wbf": {
+          "b": 0.828348,
+          "d": 0.028539,
+          "u": 0.143114,
+          "a": 0.5,
+          "expectation": 0.899904
+        },
+        "per_track_discounted": {
+          "track1_secbert": {
+            "b": 0.829854,
+            "d": 0.034946,
+            "u": 0.1352,
+            "a": 0.5,
+            "expectation": 0.897454
+          },
+          "track3_slade": {
+            "b": 0.812663,
+            "d": 0.024537,
+            "u": 0.1628,
+            "a": 0.5,
+            "expectation": 0.894063
+          },
+          "track4_neurallog": {
+            "b": 0.839451,
+            "d": 0.025349,
+            "u": 0.1352,
+            "a": 0.5,
+            "expectation": 0.907051
+          }
+        }
+      },
+      "opa_decision": {
+        "action": "L1_ALLOW_AUDIT",
+        "allow": true,
+        "audit_level": "ENHANCED_AUDIT_LOG",
+        "field_masking": false,
+        "rate_limit_rps": 100,
+        "reasons": [
+          "sensitive_resource_or_low_uncertainty_audit"
+        ],
+        "tier": "L1"
+      },
+      "invariant_matched": true
+    },
+    {
+      "id": "S3_cross_detector_conflict",
+      "title": "跨检测器意见冲突与K8s接口演化 (CCF不确定度u升高触发L3)",
+      "expected_tier": "L3",
+      "expected_tiers": [
+        "L3"
+      ],
+      "subject": {
+        "role": "maintenance_vendor",
+        "allowed_lines": [
+          "LINE_B"
+        ],
+        "id": "vendor_k8s_sync"
+      },
+      "action": "read_recipe",
+      "resource": {
+        "line_id": "LINE_B",
+        "sensitivity": "L3_RECIPE_CONTROL",
+        "requires_workorder": false
+      },
+      "context": {
+        "token_age_sec": 450,
+        "workorder_active": true,
+        "safety_interlock_ok": true
+      },
+      "risk_opinion": {
+        "b": 0.278718,
+        "d": 0.080449,
+        "u": 0.640833,
+        "a": 0.5,
+        "expectation": 0.599134,
+        "conformal_rejected": false
+      },
+      "fusion_meta": {
+        "ccf": {
+          "b": 0.278718,
+          "d": 0.080449,
+          "u": 0.640833,
+          "a": 0.5,
+          "expectation": 0.599134
+        },
+        "wbf": {
+          "b": 0.635257,
+          "d": 0.211414,
+          "u": 0.153329,
+          "a": 0.5,
+          "expectation": 0.711922
+        },
+        "per_track_discounted": {
+          "track1_secbert": {
+            "b": 0.875949,
+            "d": 0.026451,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.924749
+          },
+          "track3_slade": {
+            "b": 0.151568,
+            "d": 0.649232,
+            "u": 0.1992,
+            "a": 0.5,
+            "expectation": 0.251168
+          },
+          "track4_neurallog": {
+            "b": 0.522945,
+            "d": 0.191455,
+            "u": 0.2856,
+            "a": 0.5,
+            "expectation": 0.665745
+          }
+        }
+      },
+      "opa_decision": {
+        "action": "L3_STEP_UP_MFA",
+        "allow": false,
+        "audit_level": "FULL_AUDIT_CHALLENGE",
+        "field_masking": true,
+        "rate_limit_rps": 5,
+        "reasons": [
+          "high_epistemic_uncertainty_conformal_or_oov"
+        ],
+        "tier": "L3"
+      },
+      "invariant_matched": true
+    },
+    {
+      "id": "S4_zeroday_transcendent_reject",
+      "title": "未知零日漏洞载荷 (Track 1隐藏LOG4J/RCE样本 cred=0.0000 -> Transcendent拒识)",
+      "expected_tier": "L3",
+      "expected_tiers": [
+        "L3"
+      ],
+      "subject": {
+        "role": "process_engineer",
+        "allowed_lines": [
+          "LINE_A"
+        ],
+        "id": "eng_charlie"
+      },
+      "action": "export_batch",
+      "resource": {
+        "line_id": "LINE_A",
+        "sensitivity": "L2_PROCESS_BATCH",
+        "requires_workorder": false
+      },
+      "context": {
+        "token_age_sec": 200,
+        "workorder_active": true,
+        "safety_interlock_ok": true
+      },
+      "risk_opinion": {
+        "b": 0.84053,
+        "d": 0.025855,
+        "u": 0.133614,
+        "a": 0.5,
+        "expectation": 0.907337,
+        "conformal_rejected": true,
+        "transcendent_cred": 0.0
+      },
+      "fusion_meta": {
+        "ccf": {
+          "b": 0.84053,
+          "d": 0.025855,
+          "u": 0.133614,
+          "a": 0.5,
+          "expectation": 0.907337
+        },
+        "wbf": {
+          "b": 0.70279,
+          "d": 0.020884,
+          "u": 0.276326,
+          "a": 0.5,
+          "expectation": 0.840953
+        },
+        "per_track_discounted": {
+          "track1_secbert": {
+            "b": 0.3763,
+            "d": 0.0091,
+            "u": 0.6146,
+            "a": 0.5,
+            "expectation": 0.6836
+          },
+          "track3_slade": {
+            "b": 0.759663,
+            "d": 0.022937,
+            "u": 0.2174,
+            "a": 0.5,
+            "expectation": 0.868363
+          }
+        }
+      },
+      "opa_decision": {
+        "action": "L3_STEP_UP_MFA",
+        "allow": false,
+        "audit_level": "FULL_AUDIT_CHALLENGE",
+        "field_masking": true,
+        "rate_limit_rps": 5,
+        "reasons": [
+          "transcendent_out_of_distribution_reject"
+        ],
+        "tier": "L3"
+      },
+      "invariant_matched": true
+    },
+    {
+      "id": "S5_multitrack_confirmed_attack",
+      "title": "多赛道协同实锤攻击 (Payload+动态图越权+日志+HAI物理偏移 -> L4吊销)",
+      "expected_tier": "L4",
+      "expected_tiers": [
+        "L4"
+      ],
+      "subject": {
+        "role": "process_engineer",
+        "allowed_lines": [
+          "LINE_A"
+        ],
+        "id": "compromised_eng"
+      },
+      "action": "update_plc_setpoint",
+      "resource": {
+        "line_id": "LINE_A",
+        "sensitivity": "L4_CORE_SECRET_PLC",
+        "requires_workorder": true
+      },
+      "context": {
+        "token_age_sec": 180,
+        "workorder_active": true,
+        "safety_interlock_ok": true
+      },
+      "risk_opinion": {
+        "b": 0.004822,
+        "d": 0.448854,
+        "u": 0.546324,
+        "a": 0.5,
+        "expectation": 0.277984,
+        "conformal_rejected": false
+      },
+      "fusion_meta": {
+        "ccf": {
+          "b": 0.004822,
+          "d": 0.448854,
+          "u": 0.546324,
+          "a": 0.5,
+          "expectation": 0.277984
+        },
+        "wbf": {
+          "b": 0.179354,
+          "d": 0.708086,
+          "u": 0.11256,
+          "a": 0.5,
+          "expectation": 0.235634
+        },
+        "per_track_discounted": {
+          "track1_secbert": {
+            "b": 0.395171,
+            "d": 0.507229,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.443971
+          },
+          "track2_anoedge": {
+            "b": 0.441584,
+            "d": 0.441616,
+            "u": 0.1168,
+            "a": 0.5,
+            "expectation": 0.499984
+          },
+          "track3_slade": {
+            "b": 0.0,
+            "d": 0.8736,
+            "u": 0.1264,
+            "a": 0.5,
+            "expectation": 0.0632
+          },
+          "track4_neurallog": {
+            "b": 0.006381,
+            "d": 0.896019,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.055181
+          },
+          "track5_ics": {
+            "b": 0.0,
+            "d": 0.864,
+            "u": 0.136,
+            "a": 0.5,
+            "expectation": 0.068
+          }
+        }
+      },
+      "opa_decision": {
+        "action": "L4_REVOKE_DENY",
+        "allow": false,
+        "audit_level": "SIEM_CRITICAL_LOCK",
+        "field_masking": true,
+        "rate_limit_rps": 0,
+        "reasons": [
+          "subjective_disbelief_critical"
+        ],
+        "tier": "L4"
+      },
+      "invariant_matched": true
+    },
+    {
+      "id": "S6_hard_gate_ot_interlock_override",
+      "title": "ML低风险但违反零信任硬红线 (跨产线越权 + 无工单 + OT物理联锁未就绪 -> 强制L4拒绝)",
+      "expected_tier": "L4",
+      "expected_tiers": [
+        "L4"
+      ],
+      "subject": {
+        "role": "line_operator",
+        "allowed_lines": [
+          "LINE_A"
+        ],
+        "id": "op_alice"
+      },
+      "action": "update_plc_setpoint",
+      "resource": {
+        "line_id": "LINE_C",
+        "sensitivity": "L4_CORE_SECRET_PLC",
+        "requires_workorder": true
+      },
+      "context": {
+        "token_age_sec": 95,
+        "workorder_active": false,
+        "safety_interlock_ok": false
+      },
+      "risk_opinion": {
+        "b": 0.970777,
+        "d": 0.029059,
+        "u": 0.000164,
+        "a": 0.5,
+        "expectation": 0.970859,
+        "conformal_rejected": false
+      },
+      "fusion_meta": {
+        "ccf": {
+          "b": 0.970777,
+          "d": 0.029059,
+          "u": 0.000164,
+          "a": 0.5,
+          "expectation": 0.970859
+        },
+        "wbf": {
+          "b": 0.862394,
+          "d": 0.026056,
+          "u": 0.11155,
+          "a": 0.5,
+          "expectation": 0.918169
+        },
+        "per_track_discounted": {
+          "track1_secbert": {
+            "b": 0.875949,
+            "d": 0.026451,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.924749
+          },
+          "track3_slade": {
+            "b": 0.847996,
+            "d": 0.025604,
+            "u": 0.1264,
+            "a": 0.5,
+            "expectation": 0.911196
+          },
+          "track4_neurallog": {
+            "b": 0.875949,
+            "d": 0.026451,
+            "u": 0.0976,
+            "a": 0.5,
+            "expectation": 0.924749
+          },
+          "track5_ics": {
+            "b": 0.838604,
+            "d": 0.025396,
+            "u": 0.136,
+            "a": 0.5,
+            "expectation": 0.906604
+          }
+        }
+      },
+      "opa_decision": {
+        "action": "L4_REVOKE_DENY",
+        "allow": false,
+        "audit_level": "SIEM_CRITICAL_LOCK",
+        "field_masking": true,
+        "rate_limit_rps": 0,
+        "reasons": [
+          "cross_line_ownership_violation",
+          "missing_active_workorder",
+          "ot_physical_interlock_tripped",
+          "rbac_permission_denied"
+        ],
+        "tier": "L4"
+      },
+      "invariant_matched": true
+    }
+  ],
+  "asymmetric_decay_trace": [
+    {
+      "t_min": 0,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970654,
+        "d": 0.029067,
+        "u": 0.000279,
+        "a": 0.5,
+        "expectation": 0.970794,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970666,
+        "d": 0.029062,
+        "u": 0.000272,
+        "a": 0.5,
+        "expectation": 0.970802,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 1,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 2,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 3,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 4,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 5,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 6,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 7,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 8,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 9,
+      "phase": "normal_baseline",
+      "asymmetric": {
+        "b": 0.970643,
+        "d": 0.029059,
+        "u": 0.000298,
+        "a": 0.5,
+        "expectation": 0.970792,
+        "tier": "L1_ALLOW_AUDIT"
+      },
+      "symmetric": {
+        "b": 0.970653,
+        "d": 0.029056,
+        "u": 0.000291,
+        "a": 0.5,
+        "expectation": 0.970799,
+        "tier": "L1_ALLOW_AUDIT"
+      }
+    },
+    {
+      "t_min": 10,
+      "phase": "attack_burst",
+      "asymmetric": {
+        "b": 0.674931,
+        "d": 0.091981,
+        "u": 0.233088,
+        "a": 0.5,
+        "expectation": 0.791475,
+        "tier": "L2_THROTTLE_MASK"
+      },
+      "symmetric": {
+        "b": 0.612444,
+        "d": 0.104059,
+        "u": 0.283498,
+        "a": 0.5,
+        "expectation": 0.754193,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 11,
+      "phase": "attack_burst",
+      "asymmetric": {
+        "b": 0.379139,
+        "d": 0.203126,
+        "u": 0.417735,
+        "a": 0.5,
+        "expectation": 0.588007,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.289635,
+        "d": 0.226979,
+        "u": 0.483385,
+        "a": 0.5,
+        "expectation": 0.531328,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 12,
+      "phase": "attack_burst",
+      "asymmetric": {
+        "b": 0.174054,
+        "d": 0.309449,
+        "u": 0.516497,
+        "a": 0.5,
+        "expectation": 0.432302,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.103654,
+        "d": 0.327038,
+        "u": 0.569308,
+        "a": 0.5,
+        "expectation": 0.388308,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 13,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.142503,
+        "d": 0.300304,
+        "u": 0.557193,
+        "a": 0.5,
+        "expectation": 0.4211,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.080726,
+        "d": 0.254697,
+        "u": 0.664577,
+        "a": 0.5,
+        "expectation": 0.413014,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 14,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.116672,
+        "d": 0.291428,
+        "u": 0.5919,
+        "a": 0.5,
+        "expectation": 0.412622,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.062869,
+        "d": 0.198359,
+        "u": 0.738772,
+        "a": 0.5,
+        "expectation": 0.432255,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 15,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.095523,
+        "d": 0.282815,
+        "u": 0.621662,
+        "a": 0.5,
+        "expectation": 0.406354,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.048963,
+        "d": 0.154482,
+        "u": 0.796555,
+        "a": 0.5,
+        "expectation": 0.44724,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 16,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.078207,
+        "d": 0.274457,
+        "u": 0.647336,
+        "a": 0.5,
+        "expectation": 0.401875,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.038132,
+        "d": 0.120311,
+        "u": 0.841557,
+        "a": 0.5,
+        "expectation": 0.458911,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 17,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.064031,
+        "d": 0.266345,
+        "u": 0.669624,
+        "a": 0.5,
+        "expectation": 0.398843,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.029697,
+        "d": 0.093698,
+        "u": 0.876605,
+        "a": 0.5,
+        "expectation": 0.468,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 18,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.052424,
+        "d": 0.258474,
+        "u": 0.689102,
+        "a": 0.5,
+        "expectation": 0.396975,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.023128,
+        "d": 0.072972,
+        "u": 0.9039,
+        "a": 0.5,
+        "expectation": 0.475078,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 19,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.042921,
+        "d": 0.250835,
+        "u": 0.706244,
+        "a": 0.5,
+        "expectation": 0.396043,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.018012,
+        "d": 0.056831,
+        "u": 0.925157,
+        "a": 0.5,
+        "expectation": 0.480591,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 20,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.035141,
+        "d": 0.243421,
+        "u": 0.721438,
+        "a": 0.5,
+        "expectation": 0.39586,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.014028,
+        "d": 0.04426,
+        "u": 0.941712,
+        "a": 0.5,
+        "expectation": 0.484884,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 21,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.028771,
+        "d": 0.236227,
+        "u": 0.735002,
+        "a": 0.5,
+        "expectation": 0.396272,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.010925,
+        "d": 0.03447,
+        "u": 0.954605,
+        "a": 0.5,
+        "expectation": 0.488228,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 22,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.023556,
+        "d": 0.229246,
+        "u": 0.747199,
+        "a": 0.5,
+        "expectation": 0.397155,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.008508,
+        "d": 0.026845,
+        "u": 0.964647,
+        "a": 0.5,
+        "expectation": 0.490832,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 23,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.019286,
+        "d": 0.22247,
+        "u": 0.758244,
+        "a": 0.5,
+        "expectation": 0.398408,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.006626,
+        "d": 0.020907,
+        "u": 0.972467,
+        "a": 0.5,
+        "expectation": 0.49286,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 24,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.01579,
+        "d": 0.215895,
+        "u": 0.768315,
+        "a": 0.5,
+        "expectation": 0.399947,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.005161,
+        "d": 0.016282,
+        "u": 0.978557,
+        "a": 0.5,
+        "expectation": 0.494439,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 25,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.012928,
+        "d": 0.209515,
+        "u": 0.777558,
+        "a": 0.5,
+        "expectation": 0.401706,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.004019,
+        "d": 0.012681,
+        "u": 0.9833,
+        "a": 0.5,
+        "expectation": 0.495669,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 26,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.010584,
+        "d": 0.203323,
+        "u": 0.786093,
+        "a": 0.5,
+        "expectation": 0.403631,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.00313,
+        "d": 0.009876,
+        "u": 0.986994,
+        "a": 0.5,
+        "expectation": 0.496627,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 27,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.008666,
+        "d": 0.197313,
+        "u": 0.794021,
+        "a": 0.5,
+        "expectation": 0.405676,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.002438,
+        "d": 0.007691,
+        "u": 0.989871,
+        "a": 0.5,
+        "expectation": 0.497373,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 28,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.007095,
+        "d": 0.191482,
+        "u": 0.801423,
+        "a": 0.5,
+        "expectation": 0.407806,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.001898,
+        "d": 0.00599,
+        "u": 0.992112,
+        "a": 0.5,
+        "expectation": 0.497954,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 29,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.005809,
+        "d": 0.185823,
+        "u": 0.808368,
+        "a": 0.5,
+        "expectation": 0.409993,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.001479,
+        "d": 0.004665,
+        "u": 0.993857,
+        "a": 0.5,
+        "expectation": 0.498407,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    },
+    {
+      "t_min": 30,
+      "phase": "quiescent_after_attack",
+      "asymmetric": {
+        "b": 0.004756,
+        "d": 0.180331,
+        "u": 0.814913,
+        "a": 0.5,
+        "expectation": 0.412212,
+        "tier": "L3_STEP_UP_MFA"
+      },
+      "symmetric": {
+        "b": 0.001151,
+        "d": 0.003633,
+        "u": 0.995215,
+        "a": 0.5,
+        "expectation": 0.498759,
+        "tier": "L3_STEP_UP_MFA"
+      }
+    }
+  ]
+}
