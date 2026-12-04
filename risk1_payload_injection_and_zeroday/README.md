@@ -1,21 +1,18 @@
-# 风险一：请求夹带毒代码与未知新漏洞监测
+# 风险一：请求夹带毒代码、API 滥用与未知新漏洞监测
 
 ## 1. 工业 API 动态风险背景
-在工业数据平台中，工程师或业务系统频繁通过 REST/HTTP API 查询历史产量、导出质检报表、下发工艺配方。攻击者常在看似正常的查询参数或表单字段中偷偷夹带恶意代码（如在“查历史产量”的日期参数里填入 SQL 注入或 Log4j 远程执行指令），企图打穿后台数据库或接管服务器；更棘手的是黑客持续制造系统从未学习过的新型漏洞变种，传统静态关键词规则和常规分类器都会高置信度漏放。
+工业数据平台的查询、报表导出与配方写入接口常面临参数夹带毒代码（SQLi/RCE/Log4j）、API 响应异常泄露与未知零日攻击。本模块完整复现了该方向全部代表性方法：**安全预训练语义模型（`SecBERT + Transcendent`）、无监督 API 事务重构（`FUR-API: AE/VAE/GANomaly`）、可解释 WAF 规则学习（`ModSec-Learn`）以及对比漂移检测（`CADE`，脚本见风险五漂移合集）**。
 
-## 2. 所选方法与对比基线（`methods/`）
-- **核心方法：`SecBERT + Transcendent`**（`methods/run_track1_secbert_api.py`）
-  - **字段防泄漏清洗**：先剥离随机流水号、时间戳，避免模型死记硬背。
-  - **安全语义编码（SecBERT）**：基于网络安全语料预训练的语言模型，读懂变形黑话与混淆注入载荷。
-  - **未知攻击拒识（Transcendent）**：计算共形把握度（Credibility/Confidence），遇到没学过的新漏洞主动“举手拒识”并转交二次认证或人工复核。
-- **对比基线**：`TF-IDF + Random Forest`（传统词频特征树模型）、不带 `Transcendent` 拒识阀的纯 `SecBERT`。
+## 2. 完整方法代码（`methods/`）
+- `run_track1_secbert_api.py`：SecBERT + Transcendent 共形拒识 + TF-IDF/RF 对比
+- `run_ext_risk1_furapi_modsec.py`：FUR-API (AE / VAE / GANomaly) + ModSec-Learn (OWASP CRS L1/L2 SVC & LogReg)
+- `upstream_transcendent/`、`upstream_FUR-API/`、`upstream_modsec-learn/`：完整上游参考源码
 
-## 3. 所用数据集（`datasets/`）
-详见 [datasets/DATASET.md](datasets/DATASET.md)（`ATRDF 2023` 与 `ECML-PKDD 2007`）。
+## 3. 核心实测结果（`results/`）
+- **SecBERT + Transcendent（ATRDF）**：常见毒代码准度 **98.95%**（3.65 ms/条）；72 次隐藏 LOG4J/RCE 新漏洞漏报由 50 次压至 **6 次（降 88%）**，放行区准度 **99.1%**。
+- **FUR-API（17 字段 API 事务）**：`FUR-VAE` 表现最优（ROC **0.8748**，PR **0.6071**，Recall@5%FPR **67.33%**，0.0035 ms/条），显著优于 `FUR-AE`（0.8202）和 `FUR-GANomaly`（0.7357）。
+- **ModSec-Learn（5 万条 SQLi 载荷）**：默认等权 OWASP CRS 规则 F1 仅 **0.9245**（R@1% **86.80%**）；经 `ModSecLearn_LinearSVC_L1` 学习规则权重后，ROC 达 **0.9927**、F1 跃升至 **0.9841**、**R@1% 提升至 98.06%（+11.3%）**，且自动将 36 条规则剪枝至 27 条（`LogReg_L1` 剪枝至 23 条）。
 
-## 4. 实测结果（`results/`）
-- **常见毒代码查杀（ATRDF）**：SecBERT 综合准度达 **98.95%**，单条推理耗时 **3.65 ms**，几乎不误伤正常工业请求。
-- **未知新漏洞压测（隐藏 72 次 LOG4J/RCE）**：无拒识基线漏放 **50 次**（漏掉近 7 成）；加入 Transcendent 后漏放压至 **6 次（漏报降低 88%）**，放行区准度高达 **99.1%**。
-- **跨系统迁移（ATRDF → ECML）**：直接零样本迁移区分度跌至 **0.62**，说明换新业务系统必须做少量样本微调（微调后恢复至 **0.97**）。
+![SecBERT + Transcendent 实测结果](results/fig_t1_secbert_transcendent.png)
 
-![风险一实测结果](results/fig_t1_secbert_transcendent.png)
+![FUR-API 与 ModSec-Learn 实测结果](results/fig_ext_r1_furapi_modsec.png)

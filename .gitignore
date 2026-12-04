@@ -10,13 +10,15 @@ venv/
 # Large datasets, model caches, and binaries
 **/raw_data/
 **/hf_cache/
-**/archives/
+**/archives*/
+**/datasets_ext/
 **/bin/
 *.npz
 *.pth
 *.pt
 *.zip
 *.tar.gz
+*.tar.bz2
 *.exe
 
 # OS / Editor

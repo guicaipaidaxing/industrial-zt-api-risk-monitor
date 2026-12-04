@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-04 16:18:06",
+  "device": "cuda",
+  "owad_hai_drift": {
+    "dataset": "HAI 20.07 Regime Drift Stream (Static vs OWAD 2% Active Shift Adaptation)",
+    "Static_AE": {
+      "roc_auc": 0.9141,
+      "pr_auc": 0.7659,
+      "f1": 0.7917,
+      "recall_at_fpr_1pct": 0.7231,
+      "recall_at_fpr_5pct": 0.7839,
+      "fpr_on_eval": 0.0034
+    },
+    "OWAD_Adapted": {
+      "roc_auc": 0.9229,
+      "pr_auc": 0.7915,
+      "f1": 0.4609,
+      "recall_at_fpr_1pct": 0.7383,
+      "recall_at_fpr_5pct": 0.7976,
+      "fpr_on_eval": 0.0742,
+      "drift_shift_ratio": 30.941,
+      "labeled_budget_pct": 2.0,
+      "n_selected_samples": 444,
+      "total_sec": 5.66
+    }
+  },
+  "cade_atrdf_zeroday": {
+    "dataset": "ATRDF 2023 Known Classes -> Hidden LOG4J & RCE Zero-Day Drift",
+    "n_train_known": 2802,
+    "n_test_known": 935,
+    "n_test_zeroday_ood": 545,
+    "CADE": {
+      "roc_auc": 0.606,
+      "pr_auc": 0.486,
+      "f1": 0.5359,
+      "recall_at_fpr_1pct": 0.0275,
+      "recall_at_fpr_5pct": 0.1505,
+      "train_sec": 3.32
+    }
+  },
+  "timesnet_ics": {
+    "hai_20_07": {
+      "dataset": "HAI 20.07",
+      "n_sensors": 51,
+      "n_test_windows": 44445,
+      "TimesNet": {
+        "roc_auc": 0.8447,
+        "pr_auc": 0.61,
+        "f1": 0.6711,
+        "recall_at_fpr_1pct": 0.5778,
+        "recall_at_fpr_5pct": 0.6,
+        "val_99pct_f1": 0.6087,
+        "train_sec": 28.11,
+        "ms_per_step": 0.0225
+      }
+    },
+    "batadal": {
+      "dataset": "BATADAL",
+      "n_sensors": 36,
+      "n_test_windows": 2073,
+      "TimesNet": {
+        "roc_auc": 0.8598,
+        "pr_auc": 0.4711,
+        "f1": 0.5,
+        "recall_at_fpr_1pct": 0.3909,
+        "recall_at_fpr_5pct": 0.5636,
+        "val_99pct_f1": 0.4109,
+        "train_sec": 2.43,
+        "ms_per_step": 0.0629
+      }
+    }
+  }
+}

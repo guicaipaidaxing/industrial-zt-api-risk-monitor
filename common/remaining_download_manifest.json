@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-04 16:00:26",
+  "elapsed_sec": 162.6,
+  "total_bytes": 350914832,
+  "total_mb": 334.66,
+  "assets": [
+    {
+      "name": "repo_FUR-API",
+      "url": "https://github.com/yijunL/FUR-API/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\FUR-API.zip",
+      "bytes": 1905630,
+      "mb": 1.817,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\FUR-API"
+    },
+    {
+      "name": "repo_modsec-learn",
+      "url": "https://github.com/pralab/modsec-learn/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\modsec-learn.zip",
+      "bytes": 6545123,
+      "mb": 6.242,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\modsec-learn"
+    },
+    {
+      "name": "data_modsec-learn",
+      "url": "https://github.com/pralab/modsec-learn-dataset/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\modsec-learn-dataset.zip",
+      "bytes": 33850226,
+      "mb": 32.282,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\datasets_ext\\modsec-learn-dataset"
+    },
+    {
+      "name": "repo_LAN",
+      "url": "https://github.com/Li1Neo/LAN/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\LAN.zip",
+      "bytes": 16470,
+      "mb": 0.016,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\LAN"
+    },
+    {
+      "name": "repo_Euler",
+      "url": "https://github.com/iHeartGraph/Euler/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\Euler.zip",
+      "bytes": 3893307,
+      "mb": 3.713,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\Euler"
+    },
+    {
+      "name": "repo_Pikachu",
+      "url": "https://github.com/rpaudel42/Pikachu/archive/refs/heads/master.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\Pikachu.zip",
+      "bytes": 29197386,
+      "mb": 27.845,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\Pikachu"
+    },
+    {
+      "name": "repo_TADDY",
+      "url": "https://github.com/yuetan031/TADDY_pytorch/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\TADDY_pytorch.zip",
+      "bytes": 2307215,
+      "mb": 2.2,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\TADDY_pytorch"
+    },
+    {
+      "name": "repo_GTrace",
+      "url": "https://github.com/NetManAIOps/GTrace/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\GTrace.zip",
+      "bytes": 25124750,
+      "mb": 23.961,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\GTrace"
+    },
+    {
+      "name": "repo_TraceVAE",
+      "url": "https://github.com/NetManAIOps/TraceVAE/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\TraceVAE.zip",
+      "bytes": 74065,
+      "mb": 0.071,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\TraceVAE"
+    },
+    {
+      "name": "repo_Eadro",
+      "url": "https://github.com/BEbillionaireUSD/Eadro/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\Eadro.zip",
+      "bytes": 15065,
+      "mb": 0.014,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\Eadro"
+    },
+    {
+      "name": "repo_logbert",
+      "url": "https://github.com/HelenGuohx/logbert/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\logbert.zip",
+      "bytes": 237250,
+      "mb": 0.226,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\logbert"
+    },
+    {
+      "name": "repo_OWAD",
+      "url": "https://github.com/dongtsi/OWAD/archive/refs/heads/main.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\OWAD.zip",
+      "bytes": 19366784,
+      "mb": 18.47,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\OWAD"
+    },
+    {
+      "name": "repo_Kitsune",
+      "url": "https://github.com/ymirsky/Kitsune-py/archive/refs/heads/master.zip",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\Kitsune-py.zip",
+      "bytes": 11908328,
+      "mb": 11.357,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\repos_ext\\Kitsune-py"
+    },
+    {
+      "name": "data_eadro_SN",
+      "url": "https://zenodo.org/api/records/7615394/files/SN%20Dataset.zip/content",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\SN_Dataset.zip",
+      "bytes": 78753809,
+      "mb": 75.105,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\datasets_ext\\eadro_SN"
+    },
+    {
+      "name": "data_eadro_TT",
+      "url": "https://zenodo.org/api/records/7615394/files/TT%20Dataset.zip/content",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\TT_Dataset.zip",
+      "bytes": 48923113,
+      "mb": 46.657,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\datasets_ext\\eadro_TT"
+    },
+    {
+      "name": "data_cert_answers",
+      "url": "https://ndownloader.figshare.com/files/24857828",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\answers.tar.bz2",
+      "bytes": 1254678,
+      "mb": 1.197,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\datasets_ext\\cert_answers"
+    },
+    {
+      "name": "data_cert_r1",
+      "url": "https://ndownloader.figshare.com/files/24857825",
+      "archive": "e:\\API动态监测模型\\repro\\tracks\\archives_ext\\r1.tar.bz2",
+      "bytes": 87541633,
+      "mb": 83.486,
+      "extracted": true,
+      "dest_dir": "e:\\API动态监测模型\\repro\\tracks\\datasets_ext\\cert_r1"
+    }
+  ]
+}

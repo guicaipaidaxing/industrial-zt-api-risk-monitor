@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-04 16:11:40",
+  "device": "cuda",
+  "gtrace_and_tracevae": {
+    "dataset": "Zenodo Eadro SN Microservice Jaeger Call-Tree Traces (cross-run evaluation)",
+    "n_train_normal_traces": 1755,
+    "n_test_traces": 5000,
+    "n_test_fault_traces": 3021,
+    "GTrace": {
+      "roc_auc": 0.5637,
+      "pr_auc": 0.7124,
+      "best_f1": 0.7466,
+      "recall_at_fpr_1pct": 0.0506,
+      "recall_at_fpr_5pct": 0.2642,
+      "train_sec": 1.32
+    },
+    "TraceVAE": {
+      "roc_auc": 0.6141,
+      "pr_auc": 0.7178,
+      "best_f1": 0.7197,
+      "recall_at_fpr_1pct": 0.0308,
+      "recall_at_fpr_5pct": 0.0887,
+      "train_sec": 1.02
+    }
+  },
+  "eadro_trimodal": {
+    "dataset": "Zenodo Eadro SN Synchronized Tri-Modal (Logs + Metrics + Traces, 4 runs, 5s windows)",
+    "n_train_normal_windows": 134,
+    "n_test_windows": 566,
+    "n_test_fault_windows": 432,
+    "train_sec": 0.34,
+    "Eadro_TriModal": {
+      "roc_auc": 0.7168,
+      "pr_auc": 0.891,
+      "best_f1": 0.8683,
+      "recall_at_fpr_1pct": 0.1111,
+      "recall_at_fpr_5pct": 0.3333
+    },
+    "Ablation_Metrics_Only": {
+      "roc_auc": 0.6627,
+      "pr_auc": 0.8767,
+      "best_f1": 0.8459,
+      "recall_at_fpr_1pct": 0.1111,
+      "recall_at_fpr_5pct": 0.3333
+    },
+    "Ablation_Traces_Only": {
+      "roc_auc": 0.6911,
+      "pr_auc": 0.8808,
+      "best_f1": 0.8672,
+      "recall_at_fpr_1pct": 0.1111,
+      "recall_at_fpr_5pct": 0.2778
+    },
+    "Ablation_Logs_Only": {
+      "roc_auc": 0.8235,
+      "pr_auc": 0.9298,
+      "best_f1": 0.8925,
+      "recall_at_fpr_1pct": 0.1111,
+      "recall_at_fpr_5pct": 0.3333
+    }
+  },
+  "logbert_hdfs": {
+    "dataset": "HDFS_v1 (Loghub 575,061 sessions, evaluated on clean template sequences)",
+    "vocab_size": 33,
+    "n_train_normal": 40000,
+    "n_test": 35680,
+    "n_test_anomaly": 5680,
+    "LogBERT": {
+      "roc_auc": 0.9854,
+      "pr_auc": 0.9752,
+      "best_f1": 0.9539,
+      "recall_at_fpr_1pct": 0.957,
+      "recall_at_fpr_5pct": 0.9827,
+      "train_sec": 9.31
+    }
+  }
+}

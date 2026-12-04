@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-04 16:01:38",
+  "device": "cuda",
+  "fur_api": {
+    "dataset": "FUR-API (17-field HTTP/HTTPS API transactions)",
+    "n_train_normal": 18000,
+    "n_val_normal": 2000,
+    "n_test": 1150,
+    "n_test_anomaly": 150,
+    "feature_dim": 264,
+    "models": {
+      "FUR_AE": {
+        "roc_auc": 0.8202,
+        "pr_auc": 0.3802,
+        "f1": 0.1059,
+        "precision": 0.45,
+        "recall": 0.06,
+        "recall_at_fpr_1pct": 0.06,
+        "recall_at_fpr_5pct": 0.3067,
+        "threshold": 0.003336,
+        "best_f1_oracle_ref": 0.5053,
+        "train_sec": 7.88,
+        "infer_ms_per_req": 0.0235
+      },
+      "FUR_VAE": {
+        "roc_auc": 0.8748,
+        "pr_auc": 0.6071,
+        "f1": 0.342,
+        "precision": 0.7674,
+        "recall": 0.22,
+        "recall_at_fpr_1pct": 0.2467,
+        "recall_at_fpr_5pct": 0.6733,
+        "threshold": 0.011403,
+        "best_f1_oracle_ref": 0.6736,
+        "train_sec": 9.72,
+        "infer_ms_per_req": 0.0035
+      },
+      "FUR_GANomaly": {
+        "roc_auc": 0.7357,
+        "pr_auc": 0.2349,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_at_fpr_1pct": 0.0,
+        "recall_at_fpr_5pct": 0.0333,
+        "threshold": 0.085456,
+        "best_f1_oracle_ref": 0.4566,
+        "train_sec": 20.99,
+        "infer_ms_per_req": 0.0061
+      }
+    }
+  },
+  "modsec_learn": {
+    "dataset": "ModSec-Learn Official Dataset (40,000 train / 10,000 test HTTP SQLi & legitimate payloads)",
+    "n_train": 40000,
+    "n_test": 10000,
+    "n_crs_rules": 36,
+    "models": {
+      "Default_OWASP_CRS_EqualWeight": {
+        "roc_auc": 0.9857,
+        "pr_auc": 0.9844,
+        "f1": 0.9245,
+        "precision": 0.8704,
+        "recall": 0.9858,
+        "recall_at_fpr_1pct": 0.868,
+        "recall_at_fpr_5pct": 0.9162,
+        "threshold": 5.0,
+        "active_rules": 36,
+        "us_per_req": 452.4
+      },
+      "ModSecLearn_LinearSVC_L2": {
+        "roc_auc": 0.9927,
+        "pr_auc": 0.9928,
+        "f1": 0.9841,
+        "precision": 0.9854,
+        "recall": 0.9828,
+        "recall_at_fpr_1pct": 0.9806,
+        "recall_at_fpr_5pct": 0.9852,
+        "threshold": -0.535549,
+        "active_rules": 36,
+        "total_rules": 36,
+        "us_per_req": 452.4
+      },
+      "ModSecLearn_LinearSVC_L1": {
+        "roc_auc": 0.9927,
+        "pr_auc": 0.9928,
+        "f1": 0.9841,
+        "precision": 0.9854,
+        "recall": 0.9828,
+        "recall_at_fpr_1pct": 0.9806,
+        "recall_at_fpr_5pct": 0.9852,
+        "threshold": -0.532325,
+        "active_rules": 27,
+        "total_rules": 36,
+        "us_per_req": 452.4
+      },
+      "ModSecLearn_LogReg_L2": {
+        "roc_auc": 0.9923,
+        "pr_auc": 0.9927,
+        "f1": 0.9838,
+        "precision": 0.9852,
+        "recall": 0.9824,
+        "recall_at_fpr_1pct": 0.9802,
+        "recall_at_fpr_5pct": 0.9852,
+        "threshold": -1.396832,
+        "active_rules": 36,
+        "total_rules": 36,
+        "us_per_req": 452.4
+      },
+      "ModSecLearn_LogReg_L1": {
+        "roc_auc": 0.9923,
+        "pr_auc": 0.9927,
+        "f1": 0.9838,
+        "precision": 0.9852,
+        "recall": 0.9824,
+        "recall_at_fpr_1pct": 0.9802,
+        "recall_at_fpr_5pct": 0.9852,
+        "threshold": -1.35417,
+        "active_rules": 23,
+        "total_rules": 36,
+        "us_per_req": 452.4
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-04 16:08:24",
+  "device": "cuda",
+  "taddy": {
+    "bitcoin_alpha": {
+      "dataset": "Bitcoin-Alpha",
+      "n_nodes": 3783,
+      "n_edges": 24186,
+      "n_snapshots": 25,
+      "train_sec": 7.71,
+      "results_by_ratio": {
+        "anom_1pct": {
+          "roc_auc": 0.9935,
+          "pr_auc": 0.7384,
+          "best_f1": 0.72,
+          "recall_at_fpr_1pct": 0.968,
+          "recall_at_fpr_5pct": 0.992
+        },
+        "anom_5pct": {
+          "roc_auc": 0.9942,
+          "pr_auc": 0.9103,
+          "best_f1": 0.8759,
+          "recall_at_fpr_1pct": 0.936,
+          "recall_at_fpr_5pct": 0.9934
+        },
+        "anom_10pct": {
+          "roc_auc": 0.9947,
+          "pr_auc": 0.9511,
+          "best_f1": 0.9189,
+          "recall_at_fpr_1pct": 0.936,
+          "recall_at_fpr_5pct": 0.991
+        }
+      }
+    },
+    "bitcoin_otc": {
+      "dataset": "Bitcoin-OTC",
+      "n_nodes": 5881,
+      "n_edges": 35592,
+      "n_snapshots": 24,
+      "train_sec": 11.3,
+      "results_by_ratio": {
+        "anom_1pct": {
+          "roc_auc": 0.9976,
+          "pr_auc": 0.9895,
+          "best_f1": 0.9802,
+          "recall_at_fpr_1pct": 0.9886,
+          "recall_at_fpr_5pct": 0.9886
+        },
+        "anom_5pct": {
+          "roc_auc": 0.9985,
+          "pr_auc": 0.9966,
+          "best_f1": 0.9725,
+          "recall_at_fpr_1pct": 0.9954,
+          "recall_at_fpr_5pct": 0.9966
+        },
+        "anom_10pct": {
+          "roc_auc": 0.9994,
+          "pr_auc": 0.9984,
+          "best_f1": 0.9951,
+          "recall_at_fpr_1pct": 0.9972,
+          "recall_at_fpr_5pct": 0.9977
+        }
+      }
+    }
+  },
+  "lan_cert_r1": {
+    "dataset": "CMU CERT r1 (real enterprise logon + USB device + LDAP) + CERT r2/r4.2 insider scenarios",
+    "n_train_seqs": 30994,
+    "n_test_seqs": 35095,
+    "n_test_insider_days": 120,
+    "LAN": {
+      "roc_auc": 0.997,
+      "pr_auc": 0.3955,
+      "best_f1": 0.4544,
+      "recall_at_fpr_1pct": 1.0,
+      "recall_at_fpr_5pct": 1.0,
+      "train_sec": 9.38
+    },
+    "ZScore_Baseline": {
+      "roc_auc": 0.997,
+      "pr_auc": 0.3955,
+      "best_f1": 0.4444,
+      "recall_at_fpr_1pct": 1.0,
+      "recall_at_fpr_5pct": 1.0
+    }
+  },
+  "euler_and_pikachu_cert_r1": {
+    "dataset": "CMU CERT r1 User-PC Dynamic Authentication Graph + Lateral Movement Injection",
+    "n_users": 1000,
+    "n_pcs": 1100,
+    "n_train_snapshots": 16,
+    "n_test_snapshots": 18,
+    "Euler": {
+      "roc_auc": 0.7978,
+      "pr_auc": 0.1643,
+      "best_f1": 0.2362,
+      "recall_at_fpr_1pct": 0.0852,
+      "recall_at_fpr_5pct": 0.2639,
+      "train_sec": 2.36
+    },
+    "PIKACHU": {
+      "roc_auc": 0.6107,
+      "pr_auc": 0.067,
+      "best_f1": 0.1427,
+      "recall_at_fpr_1pct": 0.0074,
+      "recall_at_fpr_5pct": 0.0611,
+      "train_sec": 1.15
+    }
+  }
+}
